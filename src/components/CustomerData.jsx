@@ -25,9 +25,9 @@ function CustomerData() {
     async function fetchCustomers() {
         try {
             // Production API call
-            // const res = await fetch(`${API_URL}/nakoda_opticals/customers`);
+            const res = await fetch(`${API_URL}/nakoda_opticals/customers`);
 
-            const res = await fetch("http://localhost:8080/nakoda_opticals/customers"); // contains body, header, etc other details
+            // const res = await fetch("http://localhost:8080/nakoda_opticals/customers"); // contains body, header, etc other details
             if (!res.ok) throw new Error("Failed to fetch customers");
             const data = await res.json(); // reads body and parses JSON
             setCustomers(data);
@@ -53,17 +53,17 @@ function CustomerData() {
 
         try {
             // Production API call
-            // const res = await fetch(`${API_URL}/nakoda_opticals/search_customer`, {
-            // method: "POST",
-            // headers: { "Content-Type": "application/json" },
-            // body: JSON.stringify({ phone_no: searchPhone }),
-            // });
-
-            const res = await fetch("http://localhost:8080/nakoda_opticals/search_customer", {
+            const res = await fetch(`${API_URL}/nakoda_opticals/search_customer`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ phone_no: searchPhone }),
             });
+
+            // const res = await fetch("http://localhost:8080/nakoda_opticals/search_customer", {
+            // method: "POST",
+            // headers: { "Content-Type": "application/json" },
+            // body: JSON.stringify({ phone_no: searchPhone }),
+            // });
 
             const data = await res.json();
             
@@ -91,17 +91,17 @@ function CustomerData() {
         try {
 
             // Production API call
-            // const res = await fetch(`${API_URL}/nakoda_opticals/filter_customer`,{
-            //     method: "POST",
-            //     headers: { "Content-Type": "application/json" },
-            //     body: JSON.stringify({ service })
-            //});  
-            
-            const res = await fetch("http://localhost:8080/nakoda_opticals/filter_customer",{
+            const res = await fetch(`${API_URL}/nakoda_opticals/filter_customer`,{
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ service })
-                });
+            });  
+            
+            // const res = await fetch("http://localhost:8080/nakoda_opticals/filter_customer",{
+            //     method: "POST",
+            //     headers: { "Content-Type": "application/json" },
+            //     body: JSON.stringify({ service })
+            //     });
 
             const data = await res.json();
 
